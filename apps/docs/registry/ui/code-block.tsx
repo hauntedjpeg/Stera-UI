@@ -446,9 +446,9 @@ const codeBlockLineVariants = cva(
         default: "",
         highlighted: "bg-surface-muted",
         added:
-          "bg-surface-success-subtle after:text-ink-success-bold after:content-['+']",
+          "bg-surface-success-subtle-hover after:text-ink-success-bold after:content-['+']",
         removed:
-          "bg-surface-danger-subtle after:text-ink-danger-bold after:content-['−']",
+          "bg-surface-danger-subtle-hover after:text-ink-danger-bold after:content-['−']",
       },
     },
     defaultVariants: { variant: "default" },
