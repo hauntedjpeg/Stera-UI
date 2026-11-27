@@ -177,7 +177,7 @@ function CodeBlockTitle({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="code-block-title"
       className={cn(
         "min-w-0 truncate st-label-sm-medium text-ink group-data-[variant=danger]/code-block:text-ink-danger-bold",
-        "[&_svg]:pointer-events-none [&_svg]:mr-1.5 [&_svg]:inline-block [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-ink-subtler",
+        "[&_svg]:pointer-events-none [&_svg]:mr-1.5 [&_svg]:inline-block [&_svg]:align-top [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-ink-subtler",
         className
       )}
       {...props}
