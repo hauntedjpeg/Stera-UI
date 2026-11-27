@@ -127,6 +127,35 @@
       ]
     },
     {
+      "name": "use-copy-to-clipboard",
+      "type": "registry:hook",
+      "files": [
+        {
+          "path": "registry/hooks/use-copy-to-clipboard.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "highlighter",
+      "type": "registry:lib",
+      "dependencies": ["shiki"],
+      "files": [
+        { "path": "registry/lib/highlighter.tsx", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "use-highlighted-code",
+      "type": "registry:hook",
+      "registryDependencies": ["highlighter"],
+      "files": [
+        {
+          "path": "registry/hooks/use-highlighted-code.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "accordion",
       "type": "registry:ui",
       "dependencies": ["@base-ui/react", "stera-icons"],
@@ -234,6 +263,19 @@
       "dependencies": ["class-variance-authority"],
       "registryDependencies": ["utils"],
       "files": [{ "path": "registry/ui/code.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "dependencies": ["class-variance-authority", "stera-icons"],
+      "registryDependencies": [
+        "utils",
+        "button",
+        "toggle",
+        "use-copy-to-clipboard",
+        "use-highlighted-code"
+      ],
+      "files": [{ "path": "registry/ui/code-block.tsx", "type": "registry:ui" }]
     },
     {
       "name": "collapsible",

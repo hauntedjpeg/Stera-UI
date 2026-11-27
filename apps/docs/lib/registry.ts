@@ -71,6 +71,46 @@ const examples: Record<string, RegistryEntry> = {
     component: dynamic(() => import("@/examples/code-sizes")),
     slug: "code",
   },
+  "code-block-demo": {
+    component: dynamic(() => import("@/examples/code-block-demo")),
+    slug: "code-block",
+  },
+  "code-block-line-numbers": {
+    component: dynamic(() => import("@/examples/code-block-line-numbers")),
+    slug: "code-block",
+  },
+  "code-block-highlighted-lines": {
+    component: dynamic(() => import("@/examples/code-block-highlighted-lines")),
+    slug: "code-block",
+  },
+  "code-block-diff": {
+    component: dynamic(() => import("@/examples/code-block-diff")),
+    slug: "code-block",
+  },
+  "code-block-floating-actions": {
+    component: dynamic(() => import("@/examples/code-block-floating-actions")),
+    slug: "code-block",
+  },
+  "code-block-show-more": {
+    component: dynamic(() => import("@/examples/code-block-show-more")),
+    slug: "code-block",
+  },
+  "code-block-sizes": {
+    component: dynamic(() => import("@/examples/code-block-sizes")),
+    slug: "code-block",
+  },
+  "code-block-danger": {
+    component: dynamic(() => import("@/examples/code-block-danger")),
+    slug: "code-block",
+  },
+  "code-block-tabs": {
+    component: dynamic(() => import("@/examples/code-block-tabs")),
+    slug: "code-block",
+  },
+  "code-block-ansi": {
+    component: dynamic(() => import("@/examples/code-block-ansi")),
+    slug: "code-block",
+  },
   "kbd-demo": {
     component: dynamic(() => import("@/examples/kbd-demo")),
     slug: "kbd",

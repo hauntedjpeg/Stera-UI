@@ -1,0 +1,203 @@
+---
+title: Code Block
+description: Shows multi-line code, terminal output or a diff, with optional line numbers, syntax highlighting and a copy button.
+---
+
+<ComponentPreview name="code-block-demo" />
+
+## Installation
+
+<InstallSnippet slug="code-block" hideHeading />
+
+Also installs `useHighlightedCode` and `lib/highlighter`, which highlight with [Shiki](https://shiki.style).
+
+## Composition
+
+```text
+CodeBlock
+├── CodeBlockHeader
+│   ├── CodeBlockTitle
+│   └── CodeBlockActions
+│       ├── CodeBlockWrapButton
+│       └── CodeBlockCopyButton
+├── CodeBlockContent
+│   └── CodeBlockLine
+└── CodeBlockFooter
+    └── CodeBlockExpandButton
+```
+
+## Examples
+
+### Line Numbers
+
+<ComponentPreview name="code-block-line-numbers" />
+
+### Highlighted Lines
+
+<ComponentPreview name="code-block-highlighted-lines" />
+
+### Diff
+
+Pass `CodeBlockLine`s as children to set each line's `variant`.
+
+<ComponentPreview name="code-block-diff" />
+
+### Floating Actions
+
+Without a header, `CodeBlockActions` floats over the code and shows on hover or focus.
+
+<ComponentPreview name="code-block-floating-actions" />
+
+### Show More
+
+A `CodeBlockExpandButton` makes the block collapsible. Change the collapsed height with `data-collapsed:max-h-*` on `CodeBlockContent`.
+
+<ComponentPreview name="code-block-show-more" />
+
+### Sizes
+
+<ComponentPreview name="code-block-sizes" />
+
+| Size | Description                       |
+| ---- | --------------------------------- |
+| `sm` | Compact, for tool output and logs |
+| `md` | Default                           |
+
+### Danger
+
+<ComponentPreview name="code-block-danger" />
+
+### Tabs
+
+Put a [Tabs](/components/tabs) list in the header and one `CodeBlockContent` per panel.
+
+<ComponentPreview name="code-block-tabs" />
+
+### Terminal Output
+
+Pass `"ansi"` as the language to render ANSI colors.
+
+<ComponentPreview name="code-block-ansi" />
+
+## Syntax Highlighting
+
+On the client, pass `useHighlightedCode(code, language)` to `lines`, as in the demo above. It returns plain lines until the language loads, and when `code` grows, as in a stream, it only tokenizes the new lines.
+
+On the server, `highlightCode` keeps Shiki out of the client bundle:
+
+```tsx
+import { highlightCode } from "@/lib/highlighter"
+import { CodeBlock, CodeBlockContent } from "@/components/ui/code-block"
+
+export async function ServerCode({ code }: { code: string }) {
+  const lines = await highlightCode(code, "tsx")
+
+  return (
+    <CodeBlock>
+      <CodeBlockContent lines={lines ?? undefined}>{code}</CodeBlockContent>
+    </CodeBlock>
+  )
+}
+```
+
+**Languages:** bash, css, diff, html, javascript, json, jsx, markdown, python, sql, tsx, typescript and yaml, plus the aliases `js`, `ts`, `md`, `py`, `sh`, `shell`, `zsh` and `yml`. Any other language renders as plain text. To add one, add it to `languages` in `lib/highlighter.tsx`:
+
+```tsx
+rust: () => import("shiki/langs/rust.mjs"),
+```
+
+**Colors:** each token type is a `--code-token-*` variable (`comment`, `constant`, `function`, `keyword`, `link`, `parameter`, `punctuation`, `string`, `string-expression`) that falls back to an ink token. ANSI colors use `--code-ansi-*`. Override them in CSS:
+
+```css
+:root {
+  --code-token-keyword: var(--ink-accent-bold);
+}
+```
+
+## Design
+
+<DesignGuidelines>
+
+### When to use
+
+- More than a line of code, a command with its output, a log or a diff that the reader needs to read or copy.
+
+### When not to use
+
+- A short piece of code within a sentence. Use [Code](/components/code).
+- A single value the user needs to copy, such as an API key. Use a read-only [Input Group](/components/input-group) with a copy button.
+
+### Variants
+
+| Variant   | Emphasis | Use for                                                  | Not for                                           |
+| --------- | -------- | -------------------------------------------------------- | ------------------------------------------------- |
+| `default` | Neutral  | Code, commands and output                                | —                                                 |
+| `danger`  | High     | An error the reader has to act on, such as a stack trace | Output that only mentions an error. Use `default` |
+
+### Guidelines
+
+- Show code exactly as it should be typed or run. Leave prompts like `$` out of anything the user copies.
+- Give a block a title when the reader needs to know where the code goes, such as a file path.
+- **Line numbers:** add them when the text refers to lines by number, and for diffs and long files.
+- **Highlighted lines:** mark only the lines the text talks about.
+- **Show More:** collapse long code the reader is likely to skim, never code they have to read in full.
+- Your call: whether blocks wrap long lines or scroll. Pick one and use it consistently.
+
+See also: [Theming](/guidelines/theming).
+
+</DesignGuidelines>
+
+## API Reference
+
+### CodeBlock
+
+| Prop               | Type                          | Default     |
+| ------------------ | ----------------------------- | ----------- |
+| `variant`          | `"default" \| "danger"`       | `"default"` |
+| `size`             | `"sm" \| "md"`                | `"md"`      |
+| `wrap`             | `boolean`                     | —           |
+| `defaultWrap`      | `boolean`                     | `false`     |
+| `onWrapChange`     | `(wrap: boolean) => void`     | —           |
+| `expanded`         | `boolean`                     | —           |
+| `defaultExpanded`  | `boolean`                     | `false`     |
+| `onExpandedChange` | `(expanded: boolean) => void` | —           |
+
+### CodeBlockContent
+
+| Prop               | Type                  | Default |
+| ------------------ | --------------------- | ------- |
+| `lines`            | `ReactNode[]`         | —       |
+| `children`         | `string \| ReactNode` | —       |
+| `lineNumbers`      | `boolean`             | `false` |
+| `startLine`        | `number`              | `1`     |
+| `highlightedLines` | `number[]`            | —       |
+
+`lines` or a string child is split into `CodeBlockLine`s. `highlightedLines` counts from `startLine`.
+
+### CodeBlockLine
+
+| Prop      | Type                                                 | Default     |
+| --------- | ---------------------------------------------------- | ----------- |
+| `variant` | `"default" \| "highlighted" \| "added" \| "removed"` | `"default"` |
+
+### CodeBlockCopyButton
+
+| Prop    | Type     | Default |
+| ------- | -------- | ------- |
+| `value` | `string` | —       |
+
+Without `value` it copies the rendered lines, minus removed ones. Accepts every [Button](/components/button) prop.
+
+### CodeBlockWrapButton
+
+Accepts every [Toggle](/components/toggle) prop.
+
+### CodeBlockExpandButton
+
+| Prop       | Type                                            | Default                      |
+| ---------- | ----------------------------------------------- | ---------------------------- |
+| `children` | `ReactNode \| (expanded: boolean) => ReactNode` | `"Show more"`, `"Show less"` |
+
+Hides when the collapsed code already fits. Accepts every [Button](/components/button) prop.
+
+`CodeBlockHeader`, `CodeBlockTitle`, `CodeBlockActions` and `CodeBlockFooter` render a `<div>` and take no extra props.
