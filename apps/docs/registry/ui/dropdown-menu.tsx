@@ -110,7 +110,7 @@ function DropdownMenuItem({
         // Danger
         "not-data-[variant=danger]:focus:**:text-ink data-[variant=danger]:text-ink-danger data-[variant=danger]:focus:bg-surface-danger-subtle data-[variant=danger]:focus:text-ink-danger data-[variant=danger]:*:[svg]:text-ink-danger",
         // Disabled
-        "data-disabled:pointer-events-none data-disabled:text-ink-subtlest",
+        "data-disabled:pointer-events-none data-disabled:text-ink-disabled",
         // Other
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
@@ -199,7 +199,7 @@ function DropdownMenuSubTrigger({
         // Variants
         "data-inset:pl-8",
         // Other
-        "cursor-default items-start focus:bg-surface-hover [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "cursor-default items-start focus:bg-surface-hover data-disabled:pointer-events-none data-disabled:text-ink-disabled [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

@@ -164,7 +164,7 @@ function SelectItem({
         // Sizing
         "w-full gap-2",
         // Animation
-        "hover:bg-surface-hover focus:bg-surface-hover focus:text-ink not-data-[variant=danger]:focus:**:text-ink data-disabled:pointer-events-none data-disabled:text-ink-disabled",
+        "focus:bg-surface-hover focus:text-ink not-data-[variant=danger]:focus:**:text-ink data-disabled:pointer-events-none data-disabled:text-ink-disabled",
         // Other
         "cursor-default items-center st-label-md [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         className
