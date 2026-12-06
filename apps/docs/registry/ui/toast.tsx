@@ -172,7 +172,6 @@ function ToastRoot({
           "data-[position^=bottom]:data-expanded:transform-[translateX(var(--toast-x))_translateY(var(--offset-y))]",
           "data-[position^=bottom]:data-expanded:h-(--toast-height)",
           "data-[position^=bottom]:data-starting-style:transform-[translateX(var(--toast-x))_translateY(150%)]",
-          "data-[position^=bottom]:[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:transform-[translateX(var(--toast-x))_translateY(150%)]",
           // Top-anchored variants
           "data-[position^=top]:top-0 data-[position^=top]:bottom-auto data-[position^=top]:origin-top",
           "data-[position^=top]:[--offset-y:calc(var(--toast-offset-y)+(var(--toast-index)*var(--gap))+var(--toast-swipe-movement-y))]",
@@ -181,11 +180,17 @@ function ToastRoot({
           "data-[position^=top]:data-expanded:transform-[translateX(var(--toast-x))_translateY(var(--offset-y))]",
           "data-[position^=top]:data-expanded:h-(--toast-height)",
           "data-[position^=top]:data-starting-style:transform-[translateX(var(--toast-x))_translateY(-150%)]",
-          "data-[position^=top]:[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:transform-[translateX(var(--toast-x))_translateY(-150%)]",
           // Limit / ending opacity
           "data-limited:opacity-0",
           "data-ending-style:opacity-0",
-          // Swipe-out transforms
+          // Dismissed by the close button or the timer: the toast
+          // blurs out where it is, under the rest of the stack and at its own
+          // width. The fade eases in so the blur builds before it's gone.
+          "data-ending-style:[--width:var(--toast-width)]",
+          "[&[data-ending-style]:not([data-swipe-direction])]:z-0",
+          "[&[data-ending-style]:not([data-swipe-direction])]:[transition:transform_0.5s_cubic-bezier(0.22,1,0.36,1),opacity_0.2s_cubic-bezier(0.4,0,1,1),filter_0.2s_cubic-bezier(0,0,0.2,1)]",
+          "motion-safe:[&[data-ending-style]:not([data-swipe-direction])]:blur-sm",
+          // Swipe-out transforms: a swiped toast keeps sliding after the finger
           "data-ending-style:data-[swipe-direction=down]:transform-[translateX(var(--toast-x))_translateY(calc(var(--toast-swipe-movement-y)+150%))]",
           "data-ending-style:data-[swipe-direction=up]:transform-[translateX(var(--toast-x))_translateY(calc(var(--toast-swipe-movement-y)-150%))]",
           "data-ending-style:data-[swipe-direction=left]:transform-[translateX(calc(var(--toast-x)-150%))_translateY(var(--offset-y))]",
