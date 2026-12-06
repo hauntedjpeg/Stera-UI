@@ -57,6 +57,23 @@ Pass a `type` to switch the leading icon and color treatment. Built-in types: `s
 | `error` | Error or failure |
 | `loading` | In-progress operation |
 
+## Positions
+
+<ComponentPreview name="toast-positions" />
+
+Pass `position` to `<Toast />` to choose where the stack sits. Toasts in a center position grow out from the middle; the others grow out from their side of the screen.
+
+| Position | Description |
+| --- | --- |
+| `top-left` | Top left corner |
+| `top-center` | Top edge, centered |
+| `top-right` | Top right corner |
+| `bottom-left` | Bottom left corner |
+| `bottom-center` | Bottom edge, centered |
+| `bottom-right` | Bottom right corner (default) |
+
+A `<Toast />` renders one stack in one position, so this example gives each position its own manager from `createToastManager()`. An app normally uses one position everywhere.
+
 ## Design
 
 <DesignGuidelines>
