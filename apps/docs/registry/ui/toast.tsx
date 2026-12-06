@@ -35,6 +35,8 @@ type ReportWidth = (id: string, width: number | null) => void
 const ToastWidthsContext = React.createContext<{
   widths: ReadonlyMap<string, number>
   report: ReportWidth
+  frontId: string | undefined
+  frontWidth: number | undefined
 } | null>(null)
 
 const ToastMeasureContext = React.createContext<
@@ -93,7 +95,11 @@ function ToastViewport({
   // as the front toast is dismissed (Base UI's --toast-index skips it too).
   const front = toasts.find((toast) => toast.transitionStatus !== "ending")
   const frontWidth = front ? widths.get(front.id) : undefined
-  const context = React.useMemo(() => ({ widths, report }), [widths, report])
+  const frontId = front?.id
+  const context = React.useMemo(
+    () => ({ widths, report, frontId, frontWidth }),
+    [widths, report, frontId, frontWidth]
+  )
 
   return (
     <ToastWidthsContext.Provider value={context}>
@@ -137,15 +143,38 @@ function ToastRoot({
   )
   React.useEffect(() => () => report?.(id, null), [report, id])
 
+  // A leaving toast keeps the look it had in the stack: the front toast's
+  // width, its height, and hidden content if it was behind. Base UI drops it
+  // from the visible order and clears its height as it leaves, which would
+  // otherwise show it at its own width with its content faded back in.
+  const leaving = toast.transitionStatus === "ending"
+  const isFront = widthsContext?.frontId === id
+  const frontWidth = widthsContext?.frontWidth
+  const height = toast.height
+  const [settled, setSettled] = React.useState({ isFront, frontWidth, height })
+  if (
+    !leaving &&
+    (settled.isFront !== isFront ||
+      settled.frontWidth !== frontWidth ||
+      settled.height !== height)
+  ) {
+    setSettled({ isFront, frontWidth, height })
+  }
+
   return (
     <ToastMeasureContext.Provider value={measure}>
       <ToastPrimitive.Root
         data-slot="toast-root"
         data-position={position}
+        data-leaving={
+          leaving ? (settled.isFront ? "front" : "behind") : undefined
+        }
         toast={toast}
         swipeDirection={isTop ? "up" : "down"}
         style={withVars(style, {
           "--toast-width": px(widthsContext?.widths.get(id)),
+          "--toast-leaving-width": px(settled.frontWidth),
+          "--toast-height": leaving ? px(settled.height) : undefined,
         })}
         className={cn(
           // Layout
@@ -184,9 +213,9 @@ function ToastRoot({
           "data-limited:opacity-0",
           "data-ending-style:opacity-0",
           // Dismissed by the close button or the timer: the toast
-          // blurs out where it is, under the rest of the stack and at its own
-          // width. The fade eases in so the blur builds before it's gone.
-          "data-ending-style:[--width:var(--toast-width)]",
+          // blurs out where it is, under the rest of the stack, at the width it
+          // had. The fade eases in so the blur builds before it's gone.
+          "data-leaving:[--width:var(--toast-leaving-width,var(--toast-width))] data-leaving:data-expanded:[--width:var(--toast-width)]",
           "[&[data-ending-style]:not([data-swipe-direction])]:z-0",
           "[&[data-ending-style]:not([data-swipe-direction])]:[transition:transform_0.5s_cubic-bezier(0.22,1,0.36,1),opacity_0.2s_cubic-bezier(0.4,0,1,1),filter_0.2s_cubic-bezier(0,0,0.2,1)]",
           "motion-safe:[&[data-ending-style]:not([data-swipe-direction])]:blur-sm",
@@ -233,6 +262,7 @@ function ToastContent({
         // Clips the content while the toast's width animates
         "size-full overflow-hidden rounded-[inherit] transition-opacity duration-250",
         "data-behind:opacity-0 data-expanded:opacity-100",
+        "in-data-[leaving=behind]:not-data-expanded:opacity-0",
         className
       )}
       {...props}
