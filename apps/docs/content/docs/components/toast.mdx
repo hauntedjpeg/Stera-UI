@@ -36,6 +36,8 @@ toastManager.add({
 })
 ```
 
+A toast sizes to its text, up to 24rem, then wraps. While the stack is collapsed, the toasts behind take the front toast's size; hovering the stack expands it, and each toast takes its own width.
+
 Inside a React component, you can also use `useToastManager()` to access the same API along with the live list of toasts.
 
 If you need an isolated manager — for example, multiple `<Toast />` viewports, scoped state in tests, or keeping a feature's toasts separate from the app-wide queue — create one with [`createToastManager()`](#createtoastmanager) and pass it via the `toastManager` prop.
@@ -44,7 +46,7 @@ If you need an isolated manager — for example, multiple `<Toast />` viewports,
 
 <ComponentPreview name="toast-types" />
 
-Pass a `type` to switch the leading icon and color treatment. Built-in types: `success`, `info`, `warning`, `error`, `loading`. Omit `type` for a plain toast with no icon.
+Pass a `type` to switch the leading icon and color treatment. Built-in types: `success`, `info`, `warning`, `error`, `loading`. Omit `type` for a plain toast with no icon. A `loading` toast has no close button, since it resolves into `success` or `error`.
 
 | Type | Description |
 | --- | --- |
@@ -135,4 +137,4 @@ A singleton created with `Toast.createToastManager()` from Base UI. Use it to tr
 
 ### Lower-level parts
 
-For custom layouts, compose the parts directly: `ToastProvider`, `ToastPortal`, `ToastViewport`, `ToastRoot`, `ToastContent`, `ToastTitle`, `ToastDescription`, `ToastAction`, `ToastClose`. Each is a thin wrapper around the matching `Toast.*` part from `@base-ui/react/toast`. `useToastManager` is re-exported from Base UI's `Toast.useToastManager`.
+For custom layouts, compose the parts directly: `ToastProvider`, `ToastPortal`, `ToastViewport`, `ToastRoot`, `ToastContent`, `ToastTitle`, `ToastDescription`, `ToastAction`, `ToastClose`. Each is a thin wrapper around the matching `Toast.*` part from `@base-ui/react/toast`. `ToastViewport`, `ToastRoot` and `ToastContent` also measure each toast's width so the collapsed stack can match the front toast: keep all three in a custom layout, or the toasts keep their own widths. `useToastManager` is re-exported from Base UI's `Toast.useToastManager`.

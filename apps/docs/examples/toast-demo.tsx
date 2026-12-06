@@ -7,21 +7,37 @@ export default function ToastDemo() {
   return (
     <>
       <Toast />
-      <Button
-        variant="outline"
-        onClick={() =>
-          toastManager.add({
-            title: "Event has been created",
-            description: "Sunday, December 03, 2023 at 9:00 AM",
-            actionProps: {
-              children: "Undo",
-              onClick: () => {},
-            },
-          })
-        }
-      >
-        Toast
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          variant="outline"
+          onClick={() =>
+            toastManager.add({
+              title: "Event created",
+              actionProps: {
+                children: "Undo",
+                onClick: () => {},
+              },
+            })
+          }
+        >
+          Toast
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() =>
+            toastManager.add({
+              title: "Event created",
+              description: "Sunday, Dec 3 at 9:00 AM",
+              actionProps: {
+                children: "Undo",
+                onClick: () => {},
+              },
+            })
+          }
+        >
+          With description
+        </Button>
+      </div>
     </>
   )
 }

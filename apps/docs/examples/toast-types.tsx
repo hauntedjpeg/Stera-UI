@@ -12,17 +12,14 @@ export default function ToastTypes() {
       <div className="flex flex-wrap gap-2">
         <Button
           variant="outline"
-          onClick={() => typesManager.add({ title: "Event has been created" })}
+          onClick={() => typesManager.add({ title: "Event created" })}
         >
           Default
         </Button>
         <Button
           variant="outline"
           onClick={() =>
-            typesManager.add({
-              type: "success",
-              title: "Event has been created",
-            })
+            typesManager.add({ type: "success", title: "Event created" })
           }
         >
           Success
@@ -30,10 +27,7 @@ export default function ToastTypes() {
         <Button
           variant="outline"
           onClick={() =>
-            typesManager.add({
-              type: "info",
-              title: "Be at the area 10 minutes before the event time",
-            })
+            typesManager.add({ type: "info", title: "Event starting in 10m" })
           }
         >
           Info
@@ -43,7 +37,7 @@ export default function ToastTypes() {
           onClick={() =>
             typesManager.add({
               type: "warning",
-              title: "Event start time cannot be earlier than 8am",
+              title: "Event started 10m ago",
             })
           }
         >
@@ -52,13 +46,25 @@ export default function ToastTypes() {
         <Button
           variant="outline"
           onClick={() =>
-            typesManager.add({
-              type: "error",
-              title: "Event has not been created",
-            })
+            typesManager.add({ type: "error", title: "Event cancelled" })
           }
         >
           Error
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() =>
+            typesManager.promise(
+              new Promise((resolve) => setTimeout(resolve, 2000)),
+              {
+                loading: "Creating event…",
+                success: "Event created",
+                error: "Event not created",
+              }
+            )
+          }
+        >
+          Loading
         </Button>
       </div>
     </>
