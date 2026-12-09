@@ -279,7 +279,7 @@ function ToastTitle({ className, ...props }: ToastPrimitive.Title.Props) {
   return (
     <ToastPrimitive.Title
       data-slot="toast-title"
-      className={cn("m-0 st-label-lg-medium", className)}
+      className={cn("m-0 truncate st-label-md-medium", className)}
       {...props}
     />
   )
@@ -306,7 +306,7 @@ function ToastAction({ className, ...props }: ToastPrimitive.Action.Props) {
         <Button
           variant="outline"
           size="sm"
-          className={cn("-my-1 rounded-full", className)}
+          className={cn("ml-3 rounded-full", className)}
         />
       }
       {...props}
@@ -323,7 +323,7 @@ function ToastClose({ className, ...props }: ToastPrimitive.Close.Props) {
         <Button
           variant="ghost"
           size="icon-sm"
-          className={cn("-my-1 rounded-full text-ink-subtler", className)}
+          className={cn("rounded-full text-ink-subtler", className)}
         />
       }
       {...props}
@@ -361,21 +361,31 @@ function ToastList({ position }: { position: ToastPosition }) {
             <ToastContent>
               <div
                 className={cn(
-                  "flex items-start gap-3 py-3",
+                  // At least a 48px pill, with or without buttons
+                  "flex min-h-12 items-center gap-3 py-2",
                   // Icon and close button sit centered in the pill's ends
-                  icon ? "pl-3.5" : "pl-5",
+                  icon ? "pl-4" : "pl-5",
                   closable ? "pr-2" : "pr-5"
                 )}
               >
                 {icon && (
                   <div className="flex h-6 shrink-0 items-center">{icon}</div>
                 )}
-                <div className="min-w-0 flex-1">
+                <div
+                  className={cn(
+                    "min-w-0 flex-1",
+                    toast.description ? "py-2" : "py-1"
+                  )}
+                >
                   <ToastTitle />
                   <ToastDescription />
                 </div>
-                {toast.actionProps && <ToastAction />}
-                {closable && <ToastClose />}
+                {(toast.actionProps || closable) && (
+                  <div className="flex gap-1">
+                    {toast.actionProps && <ToastAction />}
+                    {closable && <ToastClose />}
+                  </div>
+                )}
               </div>
             </ToastContent>
           </ToastRoot>

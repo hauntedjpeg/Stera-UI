@@ -11,7 +11,7 @@ description: A transient notification that reports the result of an action, then
 
 ## Usage
 
-Add `<Toast />` once at the root of your app (e.g. in your layout), then trigger toasts with `toastManager.add(...)` from anywhere in your code. `toastManager` is a singleton, so it works in event handlers, server actions, or any module — no hook required.
+Add `<Toast />` once, at the root of your app.
 
 ```tsx
 import { Toast } from "@/components/ui/toast"
@@ -31,22 +31,17 @@ import { toastManager } from "@/components/ui/toast"
 
 toastManager.add({
   type: "success",
-  title: "Event has been created",
-  description: "Sunday, December 03, 2023 at 9:00 AM",
+  title: "Event created",
 })
 ```
-
-A toast sizes to its text, up to 24rem, then wraps. While the stack is collapsed, the toasts behind take the front toast's size; hovering the stack expands it, and each toast takes its own width.
-
-Inside a React component, you can also use `useToastManager()` to access the same API along with the live list of toasts.
-
-If you need an isolated manager — for example, multiple `<Toast />` viewports, scoped state in tests, or keeping a feature's toasts separate from the app-wide queue — create one with [`createToastManager()`](#createtoastmanager) and pass it via the `toastManager` prop.
 
 ## Toast Types
 
 <ComponentPreview name="toast-types" />
 
 Pass a `type` to switch the leading icon and color treatment. Built-in types: `success`, `info`, `warning`, `error`, `loading`. Omit `type` for a plain toast with no icon. A `loading` toast has no close button, since it resolves into `success` or `error`.
+
+Give `promise()` an object for each state, such as `{ title: "Creating event…" }`. As in Base UI, a plain string becomes the toast's description, not its title.
 
 | Type | Description |
 | --- | --- |
@@ -92,9 +87,10 @@ A `<Toast />` renders one stack in one position, so this example gives each posi
 
 ### Guidelines
 
-- Keep it to a short title and at most one line of supporting detail. A message that needs more than that needs somewhere the user can read at their own pace.
+- Write a title of two to four words, the thing first, then what happened, and stop there: "Event created", not "The event has been created". Use numerals ("10m"), and say what happened rather than what to do. A next step belongs in the action.
+- Add a description only when the toast doesn't work without it, such as the reason an action failed. A message that needs more than a title and one line needs somewhere the user can read at their own pace.
 - Match the type to the outcome: `success` for a completed action, `error` for one that failed, `warning` for something worth knowing before continuing, `info` for neutral detail, and `loading` for work still running. Put the meaning in the copy as well, so it never rests on the icon or its color alone.
-- Resolve a `loading` toast into `success` or `error` rather than adding a second toast. One outcome, one message.
+- Resolve a `loading` toast into `success` or `error` rather than adding a second toast: "Creating event…" becomes "Event created" or "Event not created". One outcome, one message.
 - Give a toast at most one action, and only one the user would plausibly take right then: Undo, Retry, View. Anything they can return to later belongs elsewhere.
 - Never make a toast the only record of something that matters. It goes away on its own, and anyone looking elsewhere misses it.
 - Your call: where toasts are anchored, and how many stack before the oldest retires. Pick a position clear of primary content and navigation, and use it everywhere so people learn where to look.
@@ -109,7 +105,7 @@ Built on Base UI's [Toast](https://base-ui.com/react/components/toast#api-refere
 
 ### `<Toast />`
 
-Drop-in viewport that renders the provider, portal, viewport, and a default toast layout. Use it once at the root of your app.
+Renders the provider, portal, viewport and default toast layout.
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -118,11 +114,9 @@ Drop-in viewport that renders the provider, portal, viewport, and a default toas
 | `timeout` | `number` (ms, `0` to disable auto-dismiss) | `5000` |
 | `toastManager` | `ReturnType<typeof createToastManager>` | `toastManager` |
 
-Pass a `toastManager` to swap the default singleton for a scoped manager created with `createToastManager()`.
-
 ### `createToastManager()`
 
-Returns a fresh toast manager. Use it when you need an isolated queue — multiple viewports, tests, or feature-scoped notifications. The default export `toastManager` is simply `createToastManager()` called once at module load.
+Returns a manager with its own queue. Its toasts show only in the `<Toast />` you pass it to.
 
 ```tsx
 import { createToastManager, Toast } from "@/components/ui/toast"
@@ -141,17 +135,17 @@ export function BillingArea() {
 
 ### `toastManager`
 
-A singleton created with `Toast.createToastManager()` from Base UI. Use it to trigger toasts from anywhere.
+The default manager.
 
 | Method | Description |
 | --- | --- |
 | `add(options)` | Create a toast. Returns the toast id. Reusing an existing id updates the toast in place. |
 | `update(id, options)` | Update an existing toast. |
 | `close(id?)` | Close a specific toast, or all toasts when called with no id. |
-| `promise(promise, { loading, success, error })` | Render an async toast that transitions through `loading` → `success` / `error`. |
+| `promise(promise, { loading, success, error })` | Render an async toast that transitions through `loading` → `success` / `error`. Each state takes toast options, such as `{ title }`; a plain string becomes the description. |
 
-`add` accepts: `id`, `type`, `title`, `description`, `timeout`, `priority`, `actionProps`, `onClose`, `onRemove`, and `data`. See the [Base UI Toast docs](https://base-ui.com/react/components/toast) for the full option list.
+`add` accepts `id`, `type`, `title`, `description`, `timeout`, `priority`, `actionProps`, `onClose`, `onRemove` and `data`.
 
 ### Lower-level parts
 
-For custom layouts, compose the parts directly: `ToastProvider`, `ToastPortal`, `ToastViewport`, `ToastRoot`, `ToastContent`, `ToastTitle`, `ToastDescription`, `ToastAction`, `ToastClose`. Each is a thin wrapper around the matching `Toast.*` part from `@base-ui/react/toast`. `ToastViewport`, `ToastRoot` and `ToastContent` also measure each toast's width so the collapsed stack can match the front toast: keep all three in a custom layout, or the toasts keep their own widths. `useToastManager` is re-exported from Base UI's `Toast.useToastManager`.
+For a custom layout, compose the parts: `ToastProvider`, `ToastPortal`, `ToastViewport`, `ToastRoot`, `ToastContent`, `ToastTitle`, `ToastDescription`, `ToastAction`, `ToastClose`. Each wraps the matching Base UI part. Keep `ToastViewport`, `ToastRoot` and `ToastContent` together: they measure each toast's width so the collapsed stack matches the front toast. Inside `ToastProvider`, `useToastManager()` returns the manager's API plus the live list of toasts.

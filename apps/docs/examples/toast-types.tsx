@@ -57,9 +57,9 @@ export default function ToastTypes() {
             typesManager.promise(
               new Promise((resolve) => setTimeout(resolve, 2000)),
               {
-                loading: "Creating event…",
-                success: "Event created",
-                error: "Event not created",
+                loading: { title: "Creating event…" },
+                success: { title: "Event created" },
+                error: { title: "Event not created" },
               }
             )
           }
