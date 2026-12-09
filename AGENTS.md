@@ -82,7 +82,7 @@ TS path aliases inside `apps/docs` (see `apps/docs/tsconfig.json`):
 
 1. Edit/create the `.tsx` under `apps/docs/registry/ui/`.
 2. Add or update its entry in `apps/docs/registry.json` — declare npm `dependencies` and any `registryDependencies` (other registry items it imports).
-3. If adding a new component, add demo files under `apps/docs/examples/` and an MDX page under the docs content tree so it appears in the site nav.
+3. If adding a new component, add demo files under `apps/docs/examples/` and an MDX page under the docs content tree so it appears in the site nav. Write the page, and any edit to an existing one, following [`apps/docs/content/writing-component-docs.md`](apps/docs/content/writing-component-docs.md).
 4. Write or update the page's design guidance, the `<DesignGuidelines>` block, following [`apps/docs/content/writing-design-docs.md`](apps/docs/content/writing-design-docs.md). Read it before changing how a component looks or behaves, too.
 5. Run `pnpm --filter docs build:registry` to regenerate the JSON manifests under `apps/docs/public/r/`.
 
