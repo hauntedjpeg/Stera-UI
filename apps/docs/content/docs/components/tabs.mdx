@@ -13,6 +13,10 @@ description: A set of layered content panels that are displayed one at a time vi
 
 <ComponentPreview name="tabs-line" />
 
+## Ghost Variant
+
+<ComponentPreview name="tabs-ghost" />
+
 ## Vertical
 
 <ComponentPreview name="tabs-vertical" />
@@ -55,7 +59,7 @@ description: A set of layered content panels that are displayed one at a time vi
 - Label each tab with one or two words that name its content.
 - Give every tab in a set the same kind of label: all text, or all an icon with text.
 - Disable a tab only when its content is unavailable for now. If the user can never open it, leave it out.
-- Your call: the `default` or `line` variant, and whether tabs run across or down the page. Pick one for each kind of view and use it consistently.
+- Your call: the `default`, `line` or `ghost` variant, and whether tabs run across or down the page. Pick one for each kind of view and use it consistently.
 
 See also: [Menus and navigation](/guidelines/choosing-components#menus-and-navigation) and [Theming](/guidelines/theming).
 
@@ -78,7 +82,7 @@ Built on Base UI's [Tabs](https://base-ui.com/react/components/tabs#api-referenc
 
 | Prop | Type | Default |
 | --- | --- | --- |
-| `variant` | `"default" \| "line"` | `"default"` |
+| `variant` | `"default" \| "line" \| "ghost"` | `"default"` |
 | `size` | `"xs" \| "sm" \| "md" \| "lg"` | `"md"` |
 
 ### TabsTrigger

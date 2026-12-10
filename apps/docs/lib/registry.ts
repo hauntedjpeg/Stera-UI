@@ -881,6 +881,10 @@ const examples: Record<string, RegistryEntry> = {
     component: dynamic(() => import("@/examples/tabs-line")),
     slug: "tabs",
   },
+  "tabs-ghost": {
+    component: dynamic(() => import("@/examples/tabs-ghost")),
+    slug: "tabs",
+  },
   "tabs-vertical": {
     component: dynamic(() => import("@/examples/tabs-vertical")),
     slug: "tabs",
