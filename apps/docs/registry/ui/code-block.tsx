@@ -162,6 +162,12 @@ function CodeBlockHeader({ className, ...props }: React.ComponentProps<"div">) {
           "flex min-h-10 min-w-0 shrink-0 items-center gap-2 border-b border-inherit px-4 py-1 text-ink-subtler",
           "group-data-[size=sm]/code-block:min-h-8 group-data-[size=sm]/code-block:px-3",
           "group-data-[variant=danger]/code-block:text-ink-danger-bold",
+          // Tabs — tighter start padding, mirroring the actions at the end
+          "has-data-[slot=tabs-list]:pl-2 group-data-[size=sm]/code-block:has-data-[slot=tabs-list]:pl-1.5",
+          // Ghost tabs fill with `surface-hover`, which matches the block's
+          // subtle surface, so they take the subtle fills like the buttons do
+          "[&_[data-slot=tabs-list][data-variant=ghost]_[data-slot=tabs-indicator]]:bg-surface-subtle-hover",
+          "[&_[data-slot=tabs-list][data-variant=ghost]_[data-slot=tabs-trigger]:hover]:bg-surface-subtle-hover",
           className
         )}
         {...props}
@@ -176,7 +182,7 @@ function CodeBlockTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="code-block-title"
       className={cn(
-        "min-w-0 truncate st-label-sm-medium text-ink group-data-[variant=danger]/code-block:text-ink-danger-bold",
+        "min-w-0 truncate st-label-md-medium text-ink group-data-[size=sm]/code-block:st-label-sm-medium group-data-[variant=danger]/code-block:text-ink-danger-bold",
         "[&_svg]:pointer-events-none [&_svg]:mr-1.5 [&_svg]:inline-block [&_svg]:align-top [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-ink-subtler",
         className
       )}
@@ -221,6 +227,11 @@ function CodeBlockActions({
 // `surface-hover`, which matches it.
 const inlineButtonClassName =
   "text-ink-subtler hover:bg-surface-subtle-hover hover:text-ink active:bg-surface-subtle-pressed"
+
+// Header buttons are always xs. Floating ones follow the block's size.
+function actionSize(floating: boolean, blockSize: CodeBlockSize) {
+  return floating && blockSize === "md" ? "icon-sm" : "icon-xs"
+}
 
 // The text a reader would want: every line but removed diff lines.
 function getCodeText(pre: HTMLPreElement | null) {
@@ -267,7 +278,7 @@ function CodeBlockCopyButton({
         data-slot="code-block-copy-button"
         data-copied={copied || undefined}
         variant={variant ?? (floating ? "outline" : "ghost")}
-        size={size ?? (blockSize === "sm" ? "icon-xs" : "icon-sm")}
+        size={size ?? actionSize(floating, blockSize)}
         aria-label={copied ? "Copied" : "Copy code"}
         className={cn(!floating && inlineButtonClassName, className)}
         onClick={(event) => {
@@ -299,7 +310,7 @@ function CodeBlockWrapButton({
     <Toggle
       data-slot="code-block-wrap-button"
       variant={variant ?? (floating ? "outline" : "ghost")}
-      size={size ?? (blockSize === "sm" ? "icon-xs" : "icon-sm")}
+      size={size ?? actionSize(floating, blockSize)}
       aria-label="Wrap lines"
       pressed={wrap}
       onPressedChange={setWrap}

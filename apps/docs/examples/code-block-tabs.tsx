@@ -51,7 +51,7 @@ export default function CodeBlockTabs() {
     <Tabs defaultValue={files[0].name} className="w-full max-w-xl">
       <CodeBlock>
         <CodeBlockHeader>
-          <TabsList variant="line" size="sm" className="-ml-1">
+          <TabsList variant="ghost" size="xs">
             {files.map((file) => (
               <TabsTrigger key={file.name} value={file.name}>
                 {file.name}
