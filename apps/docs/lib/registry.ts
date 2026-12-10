@@ -31,6 +31,10 @@ const examples: Record<string, RegistryEntry> = {
     component: dynamic(() => import("@/examples/badge-demo")),
     slug: "badge",
   },
+  "badge-variants": {
+    component: dynamic(() => import("@/examples/badge-variants")),
+    slug: "badge",
+  },
   "badge-colors": {
     component: dynamic(() => import("@/examples/badge-colors")),
     slug: "badge",
