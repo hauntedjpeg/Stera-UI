@@ -44,6 +44,7 @@ const tabsListVariants = cva(
         line: "gap-1 bg-transparent",
       },
       size: {
+        xs: "group-data-[orientation=horizontal]/tabs:h-6 data-[variant=default]:rounded-lg",
         sm: "group-data-[orientation=horizontal]/tabs:h-8",
         md: "group-data-[orientation=horizontal]/tabs:h-9",
         lg: "group-data-[orientation=horizontal]/tabs:h-11",
@@ -89,10 +90,12 @@ function TabsIndicator({ className, ...props }: TabsPrimitive.Indicator.Props) {
         "transition-[translate,width,height] duration-200 ease-out data-[activation-direction=none]:transition-none motion-reduce:transition-none",
         // Default variant — pill covering the active tab (orientation-agnostic)
         "group-data-[variant=default]/tabs-list:h-(--active-tab-height) group-data-[variant=default]/tabs-list:w-(--active-tab-width) group-data-[variant=default]/tabs-list:[translate:var(--active-tab-left)_var(--active-tab-top)] group-data-[variant=default]/tabs-list:rounded-[10px] group-data-[variant=default]/tabs-list:bg-surface group-data-[variant=default]/tabs-list:shadow-sm",
+        // Default variant, XS — smaller pill radius (both selectors so it outranks the base radius)
+        "group-data-[size=xs]/tabs-list:group-data-[variant=default]/tabs-list:rounded-md",
         // Line variant — sliding bar along the active edge
         "group-data-[variant=line]/tabs-list:bg-ink",
         // Line — horizontal: bar under the active tab
-        "group-data-[orientation=horizontal]/tabs:group-data-[variant=line]/tabs-list:h-0.5 group-data-[orientation=horizontal]/tabs:group-data-[variant=line]/tabs-list:w-(--active-tab-width) group-data-[orientation=horizontal]/tabs:group-data-[variant=line]/tabs-list:[translate:var(--active-tab-left)_calc(var(--active-tab-top)+var(--active-tab-height)+3px)]",
+        "group-data-[orientation=horizontal]/tabs:group-data-[variant=line]/tabs-list:h-0.5 group-data-[orientation=horizontal]/tabs:group-data-[variant=line]/tabs-list:w-(--active-tab-width) group-data-[orientation=horizontal]/tabs:group-data-[variant=line]/tabs-list:[translate:var(--active-tab-left)_calc(var(--active-tab-top)+var(--active-tab-height)+2px)]",
         // Line — vertical: bar to the right of the active tab
         "group-data-[orientation=vertical]/tabs:group-data-[variant=line]/tabs-list:h-(--active-tab-height) group-data-[orientation=vertical]/tabs:group-data-[variant=line]/tabs-list:w-0.5 group-data-[orientation=vertical]/tabs:group-data-[variant=line]/tabs-list:[translate:calc(var(--active-tab-left)+var(--active-tab-width)+2px)_var(--active-tab-top)]",
         className
@@ -110,13 +113,15 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
         // Base — highlight lives on the shared TabsIndicator
         "relative z-10 inline-flex items-center justify-center whitespace-nowrap text-ink-subtler transition-all group-data-[orientation=vertical]/tabs:justify-start",
         // Sizing
-        "h-[calc(100%-1px)] flex-1 group-data-[orientation=vertical]/tabs:w-full",
-        // SM (Default)
+        "flex-1 group-data-[orientation=vertical]/tabs:w-full",
+        // XS
+        "group-data-[size=xs]/tabs-list:gap-1 group-data-[size=xs]/tabs-list:rounded-md group-data-[size=xs]/tabs-list:px-1.5 group-data-[size=xs]/tabs-list:py-0.5 group-data-[size=xs]/tabs-list:st-label-sm-medium group-data-[size=xs]/tabs-list:[&_svg:not([class*='size-'])]:size-3",
+        // SM
         "rounded-[10px] group-data-[size=sm]/tabs-list:gap-1.5 group-data-[size=sm]/tabs-list:px-2.5 group-data-[size=sm]/tabs-list:py-1.5 group-data-[size=sm]/tabs-list:[&_svg:not([class*='size-'])]:size-4",
         // MD
-        "group-data-[size=md]/tabs-list:gap-2 group-data-[size=md]/tabs-list:px-3 group-data-[size=md]/tabs-list:py-1.5 group-data-[size=md]/tabs-list:st-label-md-medium group-data-[size=md]/tabs-list:[&_svg:not([class*='size-'])]:size-4",
+        "group-data-[size=md]/tabs-list:gap-2 group-data-[size=md]/tabs-list:px-3 group-data-[size=md]/tabs-list:py-2 group-data-[size=md]/tabs-list:st-label-md-medium group-data-[size=md]/tabs-list:[&_svg:not([class*='size-'])]:size-4",
         // LG
-        "group-data-[size=lg]/tabs-list:gap-2 group-data-[size=lg]/tabs-list:px-4 group-data-[size=lg]/tabs-list:py-2 group-data-[size=lg]/tabs-list:[&_svg:not([class*='size-'])]:size-4",
+        "group-data-[size=lg]/tabs-list:gap-2 group-data-[size=lg]/tabs-list:px-4 group-data-[size=lg]/tabs-list:py-3 group-data-[size=lg]/tabs-list:[&_svg:not([class*='size-'])]:size-4",
         // Active — only the text color changes on the trigger itself
         "data-active:text-ink",
         // Other
