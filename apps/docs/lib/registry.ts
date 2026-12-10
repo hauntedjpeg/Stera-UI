@@ -195,6 +195,10 @@ const examples: Record<string, RegistryEntry> = {
     component: dynamic(() => import("@/examples/chip-demo")),
     slug: "chip",
   },
+  "chip-variants": {
+    component: dynamic(() => import("@/examples/chip-variants")),
+    slug: "chip",
+  },
   "chip-sizes": {
     component: dynamic(() => import("@/examples/chip-sizes")),
     slug: "chip",

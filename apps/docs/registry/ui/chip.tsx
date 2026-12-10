@@ -37,7 +37,7 @@ const chipVariants = cva(
     },
     defaultVariants: {
       variant: "subtle",
-      size: "xs",
+      size: "sm",
     },
   }
 )
@@ -45,7 +45,7 @@ const chipVariants = cva(
 function Chip({
   className,
   variant = "subtle",
-  size = "xs",
+  size = "sm",
   active,
   ...props
 }: ButtonPrimitive.Props &
