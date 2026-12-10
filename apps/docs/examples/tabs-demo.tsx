@@ -8,7 +8,7 @@ export default function TabsDemo() {
         <TabsTrigger value="notifications">Notifications</TabsTrigger>
         <TabsTrigger value="security">Security</TabsTrigger>
       </TabsList>
-      <div className="w-100 rounded-xl bg-surface-subtle p-4">
+      <div className="mt-2 w-100 rounded-xl bg-surface-subtle p-4">
         <TabsContent value="profile">Profile details</TabsContent>
         <TabsContent value="notifications">
           Notificaitons preferences

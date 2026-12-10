@@ -42,7 +42,7 @@ const tabsListVariants = cva(
       variant: {
         default: "bg-surface-muted",
         line: "gap-1 bg-transparent",
-        ghost: "bg-transparent p-0",
+        ghost: "gap-1 bg-transparent p-0",
       },
       size: {
         xs: "group-data-[orientation=horizontal]/tabs:h-6 data-[variant=default]:rounded-lg",
@@ -93,8 +93,8 @@ function TabsIndicator({ className, ...props }: TabsPrimitive.Indicator.Props) {
         "group-data-[variant=default]/tabs-list:h-(--active-tab-height) group-data-[variant=default]/tabs-list:w-(--active-tab-width) group-data-[variant=default]/tabs-list:[translate:var(--active-tab-left)_var(--active-tab-top)] group-data-[variant=default]/tabs-list:rounded-[10px] group-data-[variant=default]/tabs-list:bg-surface group-data-[variant=default]/tabs-list:shadow-sm",
         // Default variant, XS — smaller pill radius (both selectors so it outranks the base radius)
         "group-data-[size=xs]/tabs-list:group-data-[variant=default]/tabs-list:rounded-md",
-        // Ghost variant — flat fill covering the active tab
-        "group-data-[variant=ghost]/tabs-list:h-(--active-tab-height) group-data-[variant=ghost]/tabs-list:w-(--active-tab-width) group-data-[variant=ghost]/tabs-list:[translate:var(--active-tab-left)_var(--active-tab-top)] group-data-[variant=ghost]/tabs-list:rounded-[10px] group-data-[variant=ghost]/tabs-list:bg-surface-hover",
+        // Ghost variant — flat fill covering the active tab; jumps instead of sliding
+        "group-data-[variant=ghost]/tabs-list:h-(--active-tab-height) group-data-[variant=ghost]/tabs-list:w-(--active-tab-width) group-data-[variant=ghost]/tabs-list:[translate:var(--active-tab-left)_var(--active-tab-top)] group-data-[variant=ghost]/tabs-list:rounded-[10px] group-data-[variant=ghost]/tabs-list:bg-surface-hover group-data-[variant=ghost]/tabs-list:transition-none",
         "group-data-[size=xs]/tabs-list:group-data-[variant=ghost]/tabs-list:rounded-md",
         // Line variant — sliding bar along the active edge
         "group-data-[variant=line]/tabs-list:bg-ink",

@@ -22,7 +22,7 @@ export function PageActions({
     <div className="flex shrink-0 gap-2">
       <a href={markdownHref} className={className}>
         <SiDocument data-icon="inline-start" />
-        View as Markdown
+        Markdown
       </a>
       {sourceHref && (
         <a
@@ -32,7 +32,7 @@ export function PageActions({
           className={className}
         >
           <GitHubIcon data-icon="inline-start" />
-          View source
+          Source
         </a>
       )}
     </div>
