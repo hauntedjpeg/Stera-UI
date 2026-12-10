@@ -29,7 +29,7 @@ function Tabs({
 const tabsListVariants = cva(
   [
     // Base
-    "relative inline-flex items-center justify-center rounded-xl p-0.5 st-label-md-medium text-ink-subtler group-data-[orientation=vertical]/tabs:flex-col",
+    "relative inline-flex items-center justify-center gap-1 rounded-xl p-0.5 st-label-md-medium text-ink-subtler group-data-[orientation=vertical]/tabs:flex-col",
     // Sizing
     "w-fit group-data-[orientation=vertical]/tabs:h-fit",
     // Variants
@@ -41,8 +41,8 @@ const tabsListVariants = cva(
     variants: {
       variant: {
         default: "bg-surface-muted",
-        line: "gap-1 bg-transparent",
-        ghost: "gap-1 bg-transparent p-0",
+        line: "bg-transparent",
+        ghost: "bg-transparent p-0",
       },
       size: {
         xs: "group-data-[orientation=horizontal]/tabs:h-6 data-[variant=default]:rounded-lg",
